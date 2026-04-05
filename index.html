@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Interview Prep — Marketing Analytics & MMM</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f13;
+    --surface: #151820;
+    --surface2: #1c2030;
+    --border: rgba(255,255,255,0.07);
+    --accent: #4f8ef7;
+    --accent2: #7dd4a8;
+    --accent3: #f5a623;
+    --accent4: #e06b6b;
+    --text: #e8eaf0;
+    --muted: #7a8098;
+    --pill-bg: rgba(79,142,247,0.12);
+    --pill-text: #7ab3ff;
+    --green-bg: rgba(125,212,168,0.12);
+    --green-text: #7dd4a8;
+    --amber-bg: rgba(245,166,35,0.12);
+    --amber-text: #f5c96a;
+    --red-bg: rgba(224,107,107,0.12);
+    --red-text: #e8897d;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  .hero {
+    padding: 64px 40px 48px;
+    background: linear-gradient(135deg, #0d0f13 0%, #101520 60%, #0f1a24 100%);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(79,142,247,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+  .hero p {
+    color: var(--muted);
+    max-width: 620px;
+    font-size: 15px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .meta-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+  .meta-chip span { color: var(--accent2); }
+
+  /* NAV */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,15,19,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .nav-btn {
+    padding: 16px 20px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--muted);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* LAYOUT */
+  .main { max-width: 1000px; margin: 0 auto; padding: 40px; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+  }
+  .section-header .count {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ROLE CARDS */
+  .roles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .role-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .role-card:hover { border-color: rgba(79,142,247,0.3); transform: translateY(-2px); }
+  .role-card.highlight { border-color: rgba(79,142,247,0.25); }
+  .fit-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-bottom: 12px;
+  }
+  .fit-core { background: var(--pill-bg); color: var(--pill-text); }
+  .fit-strong { background: var(--green-bg); color: var(--green-text); }
+  .fit-adj { background: var(--amber-bg); color: var(--amber-text); }
+  .role-card h3 { font-size: 14px; font-weight: 500; margin-bottom: 8px; color: var(--text); }
+  .role-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .role-skills {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px;
+  }
+  .skill-tag {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    padding: 2px 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--muted);
+  }
+
+  /* CATEGORY GROUPS */
+  .cat-group { margin-bottom: 40px; }
+  .cat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Q&A CARDS */
+  .qa-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .qa-card:hover { border-color: rgba(79,142,247,0.2); }
+  .qa-card.open { border-color: rgba(79,142,247,0.35); }
+  .qa-header {
+    padding: 18px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .qa-header:hover { background: rgba(255,255,255,0.02); }
+  .diff {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .diff-easy { background: var(--green-bg); color: var(--green-text); }
+  .diff-med { background: var(--amber-bg); color: var(--amber-text); }
+  .diff-hard { background: var(--red-bg); color: var(--red-text); }
+  .qa-q {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    flex: 1;
+    line-height: 1.5;
+  }
+  .qa-arrow {
+    color: var(--muted);
+    font-size: 12px;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .qa-card.open .qa-arrow { transform: rotate(90deg); color: var(--accent); }
+
+  .qa-body {
+    display: none;
+    padding: 0 20px 20px 20px;
+    border-top: 1px solid var(--border);
+    margin: 0 0 0 0;
+  }
+  .qa-card.open .qa-body { display: block; }
+
+  .qa-section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 16px 0 8px;
+  }
+
+  .answer-block {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #c8cedf;
+    margin-bottom: 12px;
+  }
+
+  .code-block {
+    background: #0a0c12;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #a8d8a8;
+    overflow-x: auto;
+    margin-bottom: 12px;
+    white-space: pre;
+  }
+
+  .tip-block {
+    background: rgba(79,142,247,0.07);
+    border: 1px solid rgba(79,142,247,0.18);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #8bb8f0;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .tip-block::before { content: '↗'; flex-shrink: 0; margin-top: 2px; }
+
+  .warn-block {
+    background: rgba(245,166,35,0.07);
+    border: 1px solid rgba(245,166,35,0.2);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--amber-text);
+    margin-bottom: 12px;
+  }
+
+  ul.answer-list {
+    padding-left: 20px;
+    font-size: 14px;
+    color: #c8cedf;
+    line-height: 1.8;
+  }
+  ul.answer-list li { margin-bottom: 4px; }
+
+  strong { color: var(--text); font-weight: 500; }
+
+  /* PROCESS */
+  .process-timeline { position: relative; padding-left: 32px; }
+  .process-timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+  .process-step {
+    position: relative;
+    margin-bottom: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .process-step::before {
+    content: '';
+    position: absolute;
+    left: -26px; top: 22px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+  .step-num-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .process-step h3 { font-size: 15px; font-weight: 500; margin-bottom: 8px; }
+  .process-step p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .process-step ul { padding-left: 18px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .process-step ul li { margin-bottom: 4px; }
+
+  /* FOOTER */
+  footer {
+    margin-top: 60px;
+    padding: 32px 40px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  @media (max-width: 600px) {
+    .hero, .main { padding: 28px 20px; }
+    .nav-bar { padding: 0 16px; }
+    .roles-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">Interview Preparation Guide</div>
+  <h1>Google Marketing Analytics<br>&amp; MMM Roles</h1>
+  <p>Comprehensive Q&amp;A covering Marketing Mix Modeling, causal inference, experiment design, SQL, statistics, and product sense — aligned to real Google interview questions.</p>
+  <div class="hero-meta">
+    <div class="meta-chip"><span>6</span> relevant roles</div>
+    <div class="meta-chip"><span>40+</span> questions</div>
+    <div class="meta-chip"><span>5</span> interview rounds</div>
+    <div class="meta-chip"><span>2025–26</span> updated</div>
+  </div>
+</div>
+
+<nav class="nav-bar">
+  <button class="nav-btn active" onclick="switchSection('roles', this)">Roles</button>
+  <button class="nav-btn" onclick="switchSection('process', this)">Process</button>
+  <button class="nav-btn" onclick="switchSection('mmm', this)">MMM</button>
+  <button class="nav-btn" onclick="switchSection('stats', this)">Stats &amp; ML</button>
+  <button class="nav-btn" onclick="switchSection('sql', this)">SQL &amp; Coding</button>
+  <button class="nav-btn" onclick="switchSection('product', this)">Product &amp; Metrics</button>
+  <button class="nav-btn" onclick="switchSection('behavioral', this)">Behavioral</button>
+</nav>
+
+<div class="main">
+
+<!-- ROLES -->
+<div id="roles" class="section active">
+  <div class="section-header">
+    <h2>Relevant Google Roles</h2>
+    <span class="count">6 roles identified</span>
+  </div>
+
+  <div class="roles-grid">
+    <div class="role-card highlight">
+      <span class="fit-tag fit-core">Core Fit</span>
+      <h3>Business Data Scientist, Ads Marketing Analytics</h3>
+      <p>Directly mentions MMM. Designs experiments, attribution models, and AI agents across the full Ads marketing lifecycle (acquisition → growth). Uses Python, SQL, BigQuery.</p>
+      <div class="role-skills">
+        <span class="skill-tag">MMM</span>
+        <span class="skill-tag">Causal Inference</span>
+        <span class="skill-tag">A/B Testing</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">SQL</span>
+      </div>
+    </div>
+    <div class="role-card highlight">
+      <span class="fit-tag fit-core">Core Fit</span>
+      <h3>Data Science Research Lead, Ads Insights &amp; Measurement</h3>
+      <p>Causal inference, attribution, privacy-preserving marketing products. End-to-end analysis from EDA to model deployment. Requires 8+ years and strong statistical expertise.</p>
+      <div class="role-skills">
+        <span class="skill-tag">Causal Inference</span>
+        <span class="skill-tag">Attribution</span>
+        <span class="skill-tag">Privacy</span>
+        <span class="skill-tag">ML</span>
+      </div>
+    </div>
+    <div class="role-card">
+      <span class="fit-tag fit-strong">Strong Fit</span>
+      <h3>Head of Data Science, Google Cloud Marketing</h3>
+      <p>Leads ML/AI for B2B GTM motions — attribution models, incrementality experiments, and media spend optimization. Requires 9+ years + people management.</p>
+      <div class="role-skills">
+        <span class="skill-tag">Attribution</span>
+        <span class="skill-tag">ML</span>
+        <span class="skill-tag">Leadership</span>
+        <span class="skill-tag">BigQuery</span>
+      </div>
+    </div>
+    <div class="role-card">
+      <span class="fit-tag fit-strong">Strong Fit</span>
+      <h3>Research Data Scientist, Vertical Ads</h3>
+      <p>Applies advanced modeling to ad vertical strategy. Blend of research depth and applied analytics. Publishes internally and collaborates across product teams.</p>
+      <div class="role-skills">
+        <span class="skill-tag">Modeling</span>
+        <span class="skill-tag">Research</span>
+        <span class="skill-tag">Ads Strategy</span>
+      </div>
+    </div>
+    <div class="role-card">
+      <span class="fit-tag fit-adj">Adjacent</span>
+      <h3>Product Data Scientist (Ads/Search)</h3>
+      <p>Metrics design, A/B testing, user behavior analysis across Google products. Day-to-day involves BigQuery SQL, experiment design docs, and exec-level presentations.</p>
+      <div class="role-skills">
+        <span class="skill-tag">Metrics</span>
+        <span class="skill-tag">A/B Testing</span>
+        <span class="skill-tag">BigQuery</span>
+      </div>
+    </div>
+    <div class="role-card">
+      <span class="fit-tag fit-adj">Adjacent</span>
+      <h3>Growth Marketing Analyst</h3>
+      <p>Bridges marketing strategy and data analysis. SQL-heavy role with a focus on growth funnels, channel attribution, and conversion optimization.</p>
+      <div class="role-skills">
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Funnels</span>
+        <span class="skill-tag">Attribution</span>
+        <span class="skill-tag">Strategy</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<div id="process" class="section">
+  <div class="section-header">
+    <h2>Interview Process</h2>
+    <span class="count">5 stages</span>
+  </div>
+  <div class="process-timeline">
+    <div class="process-step">
+      <div class="step-num-label">Stage 01</div>
+      <h3>Resume Screen</h3>
+      <p>Most competitive gate — millions of applicants filtered here. Recruiters specifically look for: SQL, A/B testing, Python, MMM/causal inference, and measurable outcomes in your bullet points. Internal referrals can skip straight to the technical screen.</p>
+      <ul>
+        <li>Highlight MMM experience prominently if you have it</li>
+        <li>Quantify impact: "reduced forecast error by 25%", not "built a model"</li>
+        <li>BigQuery, TensorFlow, Meridian are Google-specific keywords that help</li>
+      </ul>
+    </div>
+    <div class="process-step">
+      <div class="step-num-label">Stage 02</div>
+      <h3>Recruiter Screen (~30 min)</h3>
+      <p>Conversational background walkthrough and logistics. Recruiter assesses communication skills, motivation for Google, and whether your background broadly fits the open role. Sometimes includes a short written pre-screen questionnaire.</p>
+      <ul>
+        <li>Prepare a 2-minute "tell me about yourself" focused on data impact</li>
+        <li>Have a crisp answer for "why Google, why this team"</li>
+        <li>Ask about the specific team's focus and what they value in candidates</li>
+      </ul>
+    </div>
+    <div class="process-step">
+      <div class="step-num-label">Stage 03</div>
+      <h3>Technical Screen (~45–60 min, via Google Meet)</h3>
+      <p>Video call with a hiring manager or DS. Covers background questions followed by statistics and coding. Senior or research roles may have two separate technical screens.</p>
+      <ul>
+        <li>SQL: joins, aggregations, window functions, BigQuery syntax</li>
+        <li>Stats: hypothesis testing, distributions, probability</li>
+        <li>Python: data manipulation, basic ML pipelines</li>
+      </ul>
+    </div>
+    <div class="process-step">
+      <div class="step-num-label">Stage 04</div>
+      <h3>Onsite / Virtual Loop (4–5 rounds, 45 min each)</h3>
+      <p>The core assessment. Typically includes five rounds each with a different interviewer. For marketing analytics / MMM roles, expect heavier emphasis on causal inference and measurement.</p>
+      <ul>
+        <li><strong>Round 1:</strong> Statistics &amp; ML — hypothesis testing, Bayesian reasoning, model design</li>
+        <li><strong>Round 2:</strong> Coding — SQL and Python, writing clean and correct queries</li>
+        <li><strong>Round 3:</strong> Experiment Design — A/B testing, causal inference, MMM design</li>
+        <li><strong>Round 4:</strong> Product &amp; Metrics Sense — define metrics, diagnose drops, case questions</li>
+        <li><strong>Round 5:</strong> Googleyness — leadership, collaboration, impact stories (STAR format)</li>
+      </ul>
+    </div>
+    <div class="process-step">
+      <div class="step-num-label">Stage 05</div>
+      <h3>Hiring Committee + Team Matching</h3>
+      <p>After onsite, a hiring committee reviews all feedback independently (Google's HC model). If approved, you enter team matching — a separate process where you discuss open roles and preferences with teams. This can take 1–4 weeks.</p>
+      <ul>
+        <li>Stay engaged with your recruiter — it keeps things moving</li>
+        <li>You can express team preferences; Ads Measurement and Cloud Marketing teams are most relevant for MMM backgrounds</li>
+        <li>The offer is negotiable — salary, equity, and signing bonus all have room</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- MMM -->
+<div id="mmm" class="section">
+  <div class="section-header">
+    <h2>Marketing Mix Modeling</h2>
+    <span class="count">10 questions</span>
+  </div>
+
+  <div class="cat-group">
+    <div class="cat-label">Core MMM Concepts</div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-easy">Easy</span>
+        <span class="qa-q">What is Marketing Mix Modeling (MMM) and how does it differ from Multi-Touch Attribution (MTA)?</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="qa-section-label">Answer</div>
+        <div class="answer-block">
+          <strong>MMM</strong> is a top-down, econometric approach that uses aggregate historical data (weekly/monthly) to model the relationship between marketing spend across channels and a business KPI (revenue, conversions). It uses regression-based techniques to decompose the KPI into contributions from each channel, baseline (organic), and external factors (seasonality, macroeconomic trends).<br><br>
+          <strong>MTA (Multi-Touch Attribution)</strong> is a bottom-up, user-level approach that tracks individual customer journeys and assigns credit to each touchpoint that contributed to a conversion.
+        </div>
+        <div class="qa-section-label">Key Differences</div>
+        <ul class="answer-list">
+          <li><strong>Data granularity:</strong> MMM uses aggregate data; MTA uses individual-level clickstream data</li>
+          <li><strong>Privacy:</strong> MMM is privacy-safe (no user-level tracking); MTA depends on cookies/IDs</li>
+          <li><strong>Channels:</strong> MMM handles offline (TV, radio, OOH); MTA only handles digital</li>
+          <li><strong>Speed:</strong> MMM is slower to update (needs historical data); MTA is near real-time</li>
+          <li><strong>Causality:</strong> Neither is inherently causal — MMM is correlational unless calibrated with experiments</li>
+        </ul>
+        <div class="tip-block">Google's modern approach (Meridian) combines MMM with incrementality experiments to get the best of both worlds — aggregate modeling calibrated with causal estimates.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-hard">Hard</span>
+        <span class="qa-q">Walk me through how you would build an MMM from scratch for Google Ads.</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="qa-section-label">Step-by-Step Approach</div>
+        <ul class="answer-list">
+          <li><strong>Step 1 — Define the KPI:</strong> Choose the primary outcome variable (e.g., conversions, revenue, installs). Ensure it's measurable consistently over time.</li>
+          <li><strong>Step 2 — Collect data:</strong> Gather 2–3 years of weekly data: media spend per channel, impressions, macroeconomic indicators (CPI, unemployment), seasonality proxies, pricing, distribution changes.</li>
+          <li><strong>Step 3 — Apply transformations:</strong> Apply adstock (geometric decay for carryover) and saturation (Hill function for diminishing returns) to each media variable. These non-linearities are critical.</li>
+          <li><strong>Step 4 — Specify the model:</strong> Use Bayesian linear regression (e.g., Google Meridian, LightweightMMM, or Robyn). Bayesian approach allows incorporation of prior knowledge from experiments as informative priors.</li>
+          <li><strong>Step 5 — Fit &amp; validate:</strong> Train on historical data, validate with hold-out period. Check MAPE, R², decomposition plausibility. Do sanity checks: are channel ROIs directionally consistent with known performance?</li>
+          <li><strong>Step 6 — Calibrate:</strong> Feed incrementality experiment results as priors to constrain model estimates. This is the key step to make MMM results actionable.</li>
+          <li><strong>Step 7 — Budget optimization:</strong> Use fitted response curves to run constrained optimization — maximize KPI subject to total budget constraint. Equalize marginal ROI across channels at the optimum.</li>
+        </ul>
+        <div class="tip-block">At Google, you'd likely use BigQuery for data prep, Python or R for modeling, and Meridian (Google's open-source Bayesian MMM) as the modeling framework. Demonstrate familiarity with this stack.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-hard">Hard</span>
+        <span class="qa-q">How do you model adstock (carryover) and saturation effects in MMM?</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="qa-section-label">Adstock (Carryover Effect)</div>
+        <div class="answer-block">
+          Advertising in week <em>t</em> continues to influence consumer behavior in future weeks due to memory and awareness. This is modeled using geometric decay:<br><br>
+          <code>adstock_t = spend_t + λ × adstock_(t-1)</code><br><br>
+          where λ (0 &lt; λ &lt; 1) is the decay rate. A higher λ means slower decay (longer carryover). In Bayesian MMM, λ is estimated as a parameter with a prior (e.g., Beta(2,2)) based on channel type — TV typically has longer carryover than paid search.
+        </div>
+        <div class="qa-section-label">Saturation (Diminishing Returns)</div>
+        <div class="answer-block">
+          Additional spend on a channel yields progressively smaller returns. Modeled via the Hill function (S-curve):<br><br>
+          <code>saturation(x) = x^α / (x^α + EC50^α)</code><br><br>
+          where EC50 is the spend level at 50% saturation and α controls curve shape. Alternatively, log transformation (simpler but less flexible). Key insight: the slope of the response curve at the current spend level gives the marginal ROI.
+        </div>
+        <div class="tip-block">Both are key non-linearities. Omitting them causes severe bias. In Bayesian MMM, these are hyperparameters — their priors can be informed by past experiments or vendor data.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-med">Med</span>
+        <span class="qa-q">How do you validate and calibrate an MMM?</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="qa-section-label">Validation (Does the model fit?)</div>
+        <ul class="answer-list">
+          <li><strong>Hold-out testing:</strong> Train on N-3 months, predict last 3 months. Check MAPE (aim for &lt;10% for good models).</li>
+          <li><strong>In-sample fit:</strong> R² and residual diagnostics — check for autocorrelation, heteroskedasticity</li>
+          <li><strong>Decomposition plausibility:</strong> Does the baseline % make sense? Are channel contributions directionally consistent with performance data?</li>
+          <li><strong>ROI sanity check:</strong> Are channels with historically strong performance showing high model ROI?</li>
+        </ul>
+        <div class="qa-section-label">Calibration (Are the estimates causal?)</div>
+        <div class="answer-block">
+          Calibration anchors the correlational MMM estimates to known causal effects from experiments. For each channel with available geo experiment results, feed the lift estimate (e.g., "paid search drove 12% incremental lift") as a Bayesian prior. The model updates its parameter estimates to be consistent with these known values. Google's Meridian is explicitly designed for this workflow.
+        </div>
+        <div class="warn-block">⚠ An uncalibrated MMM can be wildly wrong. Multicollinearity between channels (TV spend often correlates with digital spend) can cause attribution to be arbitrary without experimental anchors.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-med">Med</span>
+        <span class="qa-q">What are the key limitations of MMM, and how do you mitigate them?</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <ul class="answer-list">
+          <li><strong>Requires long history:</strong> Needs 2+ years of weekly data. Mitigation: use geo-level data to multiply observations.</li>
+          <li><strong>Multicollinearity:</strong> Channels that are always increased/decreased together are hard to separate. Mitigation: Bayesian priors, regularization, or deliberate media mix experiments.</li>
+          <li><strong>Weekly granularity:</strong> Cannot capture sub-weekly dynamics (e.g., a 3-day sale). Mitigation: daily MMM with more observations but harder modeling.</li>
+          <li><strong>Assumes stationarity:</strong> Consumer behavior shifts (COVID, macro shocks) violate model assumptions. Mitigation: time-varying parameters, or rebuild model on recent data windows.</li>
+          <li><strong>Cannot attribute to creatives/audiences:</strong> MMM works at channel level. For creative/audience attribution, combine with MTA or A/B tests.</li>
+          <li><strong>Correlation ≠ causation:</strong> Calibrate with experiments to get credible causal estimates.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-group">
+    <div class="cat-label">Incrementality &amp; Causal Inference</div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-hard">Hard</span>
+        <span class="qa-q">How would you design a geo-based incrementality experiment to validate MMM results?</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="qa-section-label">Design Steps</div>
+        <ul class="answer-list">
+          <li><strong>Unit of randomization:</strong> Geographic markets (DMAs, cities, states). Don't use individual users — risk of contamination if users travel or consume media across geos.</li>
+          <li><strong>Matching:</strong> Select treatment and control geos that are as similar as possible on pre-period KPI trends. Use matching algorithms (e.g., time series distance, correlation) or balance on observable covariates (population, income, historical spend).</li>
+          <li><strong>Treatment:</strong> Increase (or pause/reduce) media spend in treatment geos while holding constant in control geos.</li>
+          <li><strong>Duration:</strong> Typically 4–8 weeks — long enough to capture adstock but short enough to isolate the effect.</li>
+          <li><strong>Analysis:</strong> Use difference-in-differences (DiD) or synthetic control method to estimate the counterfactual (what would have happened in treatment geos without the change). Lift = (Treatment outcome - Counterfactual) / Counterfactual.</li>
+          <li><strong>Feed back to MMM:</strong> Use the lift estimate as a Bayesian prior on the channel's contribution in MMM (e.g., "YouTube drove 8% lift ± 2%").</li>
+        </ul>
+        <div class="warn-block">⚠ Geo contamination (users living in treatment geo but seeing control ads, or vice versa) is the biggest threat. Prefer larger geographic units (states &gt; cities) to reduce spillover.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-hard">Hard</span>
+        <span class="qa-q">What is the difference between incrementality and attribution? When would you use each?</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="answer-block">
+          <strong>Attribution</strong> asks: "Which channel/touchpoint gets credit for this conversion?" It is a descriptive accounting exercise — it allocates credit across the funnel but cannot answer whether a channel actually caused an incremental conversion.<br><br>
+          <strong>Incrementality</strong> asks: "What would have happened if we hadn't run this channel?" It is a causal question — answered via controlled experiments or causal inference methods.
+        </div>
+        <div class="qa-section-label">When to use each</div>
+        <ul class="answer-list">
+          <li><strong>Attribution:</strong> Budget reporting, understanding the customer journey, creative performance, channel mix reporting to stakeholders who want accountability.</li>
+          <li><strong>Incrementality:</strong> Strategic decisions about turning channels on/off, evaluating ROI of a channel, optimizing budget allocation, validating MMM results.</li>
+        </ul>
+        <div class="tip-block">At Google, given privacy constraints post-cookie, incrementality measurement (via geo experiments or Meridian's Bayesian framework) is increasingly the preferred approach for strategic marketing decisions.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-hard">Hard</span>
+        <span class="qa-q">How would you use MMM results to optimize budget allocation across marketing channels?</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="qa-section-label">Conceptual Framework</div>
+        <div class="answer-block">
+          Each channel has a fitted response curve (KPI as a function of spend) derived from the MMM saturation parameters. The shape of this curve gives the <strong>marginal ROI</strong> at any spend level — the incremental KPI gain per additional dollar spent.<br><br>
+          At the optimal budget allocation, <strong>marginal ROI is equalized across all channels</strong>. If channel A has higher marginal ROI than channel B, you should shift budget from B to A.
+        </div>
+        <div class="qa-section-label">Practical Implementation</div>
+        <ul class="answer-list">
+          <li>Extract response curves from MMM model parameters (Hill function params per channel)</li>
+          <li>Set up a constrained optimization problem: maximize total KPI = sum of channel contributions, subject to total budget = B</li>
+          <li>Solve using scipy.optimize (Python) with bounds and constraints</li>
+          <li>Present results as: current allocation vs. optimal allocation, showing projected KPI uplift</li>
+          <li>Run sensitivity analysis: what if budget = 0.8B, 1.0B, 1.2B?</li>
+        </ul>
+        <div class="tip-block">Communicate uncertainty — the optimization is only as good as the model. Present confidence intervals on projected uplift, not point estimates.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS & ML -->
+<div id="stats" class="section">
+  <div class="section-header">
+    <h2>Statistics &amp; Machine Learning</h2>
+    <span class="count">12 questions</span>
+  </div>
+
+  <div class="cat-group">
+    <div class="cat-label">A/B Testing &amp; Experiment Design</div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-med">Med</span>
+        <span class="qa-q">How would you design an A/B test to detect a 3% increase in campaign effectiveness?</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <ul class="answer-list">
+          <li><strong>Define hypotheses:</strong> H0 — no difference between variants; H1 — treatment improves effectiveness by ≥3%</li>
+          <li><strong>Choose parameters:</strong> Significance level α = 0.05 (5% false positive rate); Power 1-β = 0.80 (80% chance of detecting true effect)</li>
+          <li><strong>Calculate sample size:</strong> n = 2 × (z_α + z_β)² × σ² / δ² where δ = 0.03 × baseline and σ = standard deviation of the metric</li>
+          <li><strong>Randomize properly:</strong> Randomize at the user (or session) level. Ensure no leakage between treatment and control.</li>
+          <li><strong>Define primary metric + guardrails:</strong> Primary = conversion rate. Guardrails = page load time, revenue per user, CTR on other elements (shouldn't regress)</li>
+          <li><strong>Run until sample size reached:</strong> Do NOT peek and stop early — this inflates Type I error. Use sequential testing methods if early stopping is needed.</li>
+          <li><strong>Analyze:</strong> Two-sample z-test (or t-test for small samples). Report p-value AND confidence interval for the lift. A CI is more actionable than a p-value alone.</li>
+        </ul>
+        <div class="warn-block">⚠ Common mistake: stopping the test early when it "looks significant." This can double your false positive rate. Always commit to the pre-specified sample size.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-hard">Hard</span>
+        <span class="qa-q">The outcome of an experiment shows 5% of one group clicks more. Is that a good result? (Real Google question)</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="answer-block">
+          <strong>The answer is: we don't know yet.</strong> The question is deliberately incomplete. A strong candidate asks clarifying questions before concluding.
+        </div>
+        <div class="qa-section-label">Questions to ask</div>
+        <ul class="answer-list">
+          <li><strong>Is it statistically significant?</strong> What's the p-value and confidence interval? A 5% lift with wide CI could easily be noise.</li>
+          <li><strong>Is it practically significant?</strong> Does a 5% lift in CTR justify the engineering cost, product complexity, or UX change?</li>
+          <li><strong>Did guardrail metrics move?</strong> Did conversion rate, revenue per click, or user satisfaction change? A CTR lift that hurts downstream conversion is a bad result.</li>
+          <li><strong>Novelty effect?</strong> Did the treatment group click more because the feature is new and interesting, not because it's better? Consider a delayed measurement.</li>
+          <li><strong>Which group?</strong> Treatment or control clicked more? (Basic but worth confirming.)</li>
+          <li><strong>Is there a long-run vs. short-run difference?</strong> Some UX changes get worse over time as novelty wears off.</li>
+        </ul>
+        <div class="tip-block">Frame your answer: "I'd want to know the statistical significance, the effect on downstream metrics, and whether the lift holds over time before concluding it's a good result."</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-med">Med</span>
+        <span class="qa-q">What do you do when an A/B test result is inconclusive?</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="qa-section-label">Diagnosis First</div>
+        <ul class="answer-list">
+          <li>Was the test underpowered? Compare observed effect size to your pre-specified MDE (minimum detectable effect). If effect size is much smaller than MDE, the test couldn't have detected it even if real.</li>
+          <li>Was the test run long enough? Check sample size vs. plan.</li>
+          <li>Are there data quality issues — tracking errors, bot traffic, imbalanced randomization?</li>
+        </ul>
+        <div class="qa-section-label">Options</div>
+        <ul class="answer-list">
+          <li><strong>Extend the test</strong> if underpowered and business cost of waiting is acceptable</li>
+          <li><strong>Segment the analysis</strong> — maybe the effect exists in specific user segments (new vs. returning, mobile vs. desktop). Be careful of multiple testing.</li>
+          <li><strong>Accept the null and move on</strong> if the business cost of indecision is high and the effect, if real, would be too small to matter</li>
+          <li><strong>Bayesian analysis</strong> — compute probability that treatment &gt; control, even without crossing a threshold. Useful for communicating uncertainty to stakeholders.</li>
+        </ul>
+        <div class="tip-block">Always document the decision. An inconclusive result that's documented correctly is still useful — it updates your prior about the channel/feature.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-hard">Hard</span>
+        <span class="qa-q">How do you handle network effects or SUTVA violations in an experiment?</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="answer-block">
+          Standard A/B testing assumes <strong>SUTVA (Stable Unit Treatment Value Assumption)</strong> — the treatment of one unit doesn't affect outcomes of other units. This is violated when users interact (social networks, marketplaces, ride-sharing).
+        </div>
+        <div class="qa-section-label">Solutions</div>
+        <ul class="answer-list">
+          <li><strong>Cluster randomization:</strong> Randomize at the cluster level (e.g., city, network component) instead of individual users. Treatment and control clusters should have minimal interaction. Tradeoff: fewer independent units → more variance → need larger absolute N.</li>
+          <li><strong>Geo randomization:</strong> Use geographic markets as units. Works well for products with strong geo clustering.</li>
+          <li><strong>Switchback experiments:</strong> Alternate treatment and control over time periods (e.g., hours) in the same market. Tradeoff: assumes fast treatment effect decay; harder to analyze.</li>
+          <li><strong>Ego network randomization:</strong> Assign whole social clusters to treatment or control based on graph partitioning.</li>
+        </ul>
+        <div class="warn-block">⚠ Analyze with cluster-robust standard errors when using cluster randomization. Standard SE estimators will be too small (overstate significance).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-group">
+    <div class="cat-label">Probability &amp; Statistics</div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-easy">Easy</span>
+        <span class="qa-q">I take a card from a deck. You can ask one question: "Is it red?" or "Is it the 10 of spades?" Which do you ask and why? (Real Google question)</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="answer-block">
+          <strong>Ask "Is it red?"</strong>
+        </div>
+        <div class="qa-section-label">Why</div>
+        <div class="answer-block">
+          "Is it red?" splits the 52-card deck into two equally likely groups of 26 (red/black). Regardless of the answer, you eliminate half the possibilities — this is maximum information gain (1 full bit of entropy).<br><br>
+          "Is it the 10 of spades?" only has a 1/52 ≈ 1.9% probability of being yes. If yes, you know the card exactly. But 98% of the time the answer is no, and you've only learned the card is one of the remaining 51 — barely any information.<br><br>
+          Formally: ask the question that maximizes expected information gain = minimizes expected posterior entropy.
+        </div>
+        <div class="tip-block">This question tests intuition about information theory (entropy) and Bayesian reasoning. It comes up in the context of feature selection and decision tree splitting criteria.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-hard">Hard</span>
+        <span class="qa-q">What is the probability of observing x=1000 given a N(0,1) distribution? (Real Google question)</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="answer-block">
+          <strong>Essentially zero — computationally indistinguishable from 0.</strong><br><br>
+          x = 1000 is <strong>1000 standard deviations</strong> from the mean. The normal PDF is:<br><br>
+          f(1000) = (1/√(2π)) × exp(-1000²/2) = exp(-500,000) / √(2π)<br><br>
+          This is approximately 10⁻²¹⁷,⁰⁰⁰. For context, the number of atoms in the observable universe is ~10⁸⁰.
+        </div>
+        <div class="qa-section-label">Why this question matters</div>
+        <div class="answer-block">
+          This tests whether you can sanity-check probabilistic claims. If a model tells you this observation has non-negligible probability under N(0,1), something is very wrong — either the data has an error, the model is misspecified, or there's a bug. Always check if results are physically plausible given your assumed distributions.
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-med">Med</span>
+        <span class="qa-q">Explain p-value and Type I / Type II errors to a non-technical marketing stakeholder.</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="qa-section-label">p-value in plain English</div>
+        <div class="answer-block">
+          "If our campaign actually had zero effect, the p-value tells us how often we'd see results this extreme just by random chance. A p-value of 0.05 means: if we ran this experiment 100 times with a useless campaign, we'd see results this good 5 times by luck alone. It doesn't tell you the campaign worked — it tells you the result is unlikely to be pure noise."
+        </div>
+        <div class="qa-section-label">Type I vs. Type II in marketing context</div>
+        <ul class="answer-list">
+          <li><strong>Type I error (false positive):</strong> We conclude the campaign worked when it actually didn't. Consequence: we keep running a useless campaign, wasting budget. Think: "We're paying for ads that don't work because our test fooled us."</li>
+          <li><strong>Type II error (false negative):</strong> We conclude the campaign didn't work when it actually did. Consequence: we cut a channel that was driving real growth. Think: "We killed a winner because our test wasn't sensitive enough to see it."</li>
+        </ul>
+        <div class="tip-block">For high-budget channel decisions (e.g., should we spend $5M on TV?), prioritize avoiding Type I errors — set a stricter threshold. For exploratory quick tests, it's okay to have higher Type I risk to avoid missing signals.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-group">
+    <div class="cat-label">Machine Learning</div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-med">Med</span>
+        <span class="qa-q">What is precision vs. recall? What are the caveats? (Real Google question)</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="answer-block">
+          <strong>Precision</strong> = TP / (TP + FP) — Of all the cases we predicted as positive, what fraction truly are positive? ("When we raise an alert, how often is it real?")<br><br>
+          <strong>Recall</strong> = TP / (TP + FN) — Of all true positives, what fraction did we catch? ("Of all real positives, how many did we find?")
+        </div>
+        <div class="qa-section-label">Caveats</div>
+        <ul class="answer-list">
+          <li>They don't account for true negatives — can be misleading with class imbalance</li>
+          <li>There's a fundamental precision-recall tradeoff — optimizing one typically hurts the other</li>
+          <li>The right balance depends on business context: in fraud detection, prioritize recall (missing fraud is costly); in ad targeting, prioritize precision (showing irrelevant ads is costly)</li>
+          <li>Use F1 score for harmonic mean, or PR-AUC for threshold-free evaluation</li>
+          <li>Always evaluate on a held-out set with realistic class distribution — not a balanced sample</li>
+        </ul>
+        <div class="tip-block">In a marketing context: if you're building a lead scoring model, precision matters more (you don't want sales to waste time on non-leads). If you're building a churn prediction model, recall matters more (you don't want to miss at-risk customers).</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-hard">Hard</span>
+        <span class="qa-q">How would you study the relationship between YouTube watch hours and age? What about confounds? (Real Google question)</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="qa-section-label">Analytical Approach</div>
+        <ul class="answer-list">
+          <li><strong>EDA first:</strong> Scatter plot of watch hours vs. age. Check for non-linearity (may need polynomial terms). Compute Pearson or Spearman correlation.</li>
+          <li><strong>Segmentation:</strong> Break down by content type (kids content, gaming, news) — relationship likely varies significantly</li>
+          <li><strong>Regression analysis:</strong> OLS with watch hours as outcome and age as predictor. Report coefficient with CI.</li>
+        </ul>
+        <div class="qa-section-label">Confounders to address</div>
+        <ul class="answer-list">
+          <li><strong>Income/socioeconomic status:</strong> Higher income → more leisure time and better devices</li>
+          <li><strong>Employment status:</strong> Retired vs. working adults have very different available time</li>
+          <li><strong>Device access:</strong> Older users may have less smartphone/tablet access</li>
+          <li><strong>Geographic location (zip code):</strong> Rural vs. urban, broadband availability</li>
+          <li><strong>Content preference:</strong> Age is a proxy for content type preference — the real driver may be category</li>
+          <li><strong>Platform tenure:</strong> Older users may have been on YouTube longer, building watch habits</li>
+        </ul>
+        <div class="answer-block">
+          Include confounders as control variables in a multiple regression. If you want the "pure" age effect, use partial regression or matching on the confounders. Don't report a bivariate correlation as the final finding.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SQL -->
+<div id="sql" class="section">
+  <div class="section-header">
+    <h2>SQL &amp; Coding</h2>
+    <span class="count">8 questions</span>
+  </div>
+
+  <div class="cat-group">
+    <div class="cat-label">Real SQL questions reported at Google interviews</div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-easy">Easy</span>
+        <span class="qa-q">Write a SQL query for total search count per category by month for 2024. (Real Google question)</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="code-block">SELECT
+  c.category_name,
+  DATE_TRUNC('month', s.search_date) AS month,
+  COUNT(*) AS total_searches
+FROM searches s
+JOIN categories c ON s.category_id = c.id
+WHERE EXTRACT(YEAR FROM s.search_date) = 2024
+GROUP BY c.category_name, DATE_TRUNC('month', s.search_date)
+ORDER BY month, total_searches DESC;</div>
+        <div class="tip-block">In BigQuery (which Google uses), use DATE_TRUNC(search_date, MONTH) — the argument order is reversed vs. Postgres. Always verify the dialect.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-med">Med</span>
+        <span class="qa-q">Find which Google Maps place type has the most "off-topic" user-generated content. Handle ties. (Real Google question)</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="code-block">WITH off_topic_counts AS (
+  SELECT
+    p.place_type,
+    COUNT(*) AS off_topic_count
+  FROM ugc u
+  JOIN places p ON u.place_id = p.id
+  WHERE u.tag = 'off-topic'
+  GROUP BY p.place_type
+),
+ranked AS (
+  SELECT
+    place_type,
+    off_topic_count,
+    RANK() OVER (ORDER BY off_topic_count DESC) AS rnk
+  FROM off_topic_counts
+)
+SELECT place_type, off_topic_count
+FROM ranked
+WHERE rnk = 1
+ORDER BY place_type ASC;</div>
+        <div class="answer-block">Using RANK() instead of LIMIT 1 properly handles ties. The final ORDER BY place_type handles tie-breaking alphabetically as specified.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-easy">Easy</span>
+        <span class="qa-q">Filter Google Ads: status='active', impressions &gt; 500K, last updated in 2024. (Real Google question)</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="code-block">SELECT
+  ad_id,
+  campaign_name,
+  status,
+  impressions,
+  last_updated
+FROM ads
+WHERE status = 'active'
+  AND impressions > 500000
+  AND EXTRACT(YEAR FROM last_updated) = 2024
+ORDER BY impressions DESC;</div>
+        <div class="tip-block">In BigQuery: EXTRACT(YEAR FROM last_updated) = 2024. Alternative: last_updated BETWEEN '2024-01-01' AND '2024-12-31'. The latter is more index-friendly on large tables.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-hard">Hard</span>
+        <span class="qa-q">Calculate the median of a column in SQL without a built-in median function. (Real Google question)</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="code-block">WITH ranked AS (
+  SELECT
+    value,
+    COUNT(*) OVER () AS total_rows,
+    ROW_NUMBER() OVER (ORDER BY value) AS row_num
+  FROM my_table
+)
+SELECT AVG(value) AS median
+FROM ranked
+WHERE row_num IN (
+  FLOOR((total_rows + 1) / 2.0),
+  CEIL((total_rows + 1) / 2.0)
+);</div>
+        <div class="answer-block">
+          For odd N: both FLOOR and CEIL give the same middle row. For even N: they give the two middle rows, and AVG gives the correct median. This works correctly in all cases.<br><br>
+          Note: BigQuery supports PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY value) OVER () as a window function, but knowing the manual approach shows deep SQL understanding.
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-med">Med</span>
+        <span class="qa-q">What is the difference between UNION and UNION ALL? When would you use each?</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="answer-block">
+          <strong>UNION</strong> combines result sets and removes duplicates (runs an implicit DISTINCT pass). This requires sorting/hashing to find duplicates — more expensive.<br><br>
+          <strong>UNION ALL</strong> combines result sets and keeps all rows including duplicates. No deduplication — faster and uses less memory.
+        </div>
+        <div class="qa-section-label">When to use each</div>
+        <ul class="answer-list">
+          <li>Use <strong>UNION</strong> when you need to deduplicate, e.g., merging two customer lists where customers may appear in both</li>
+          <li>Use <strong>UNION ALL</strong> when data is already distinct (e.g., different date partitions of the same table), or when duplicates are expected and valid (e.g., stacking multiple event log tables)</li>
+          <li>On large datasets, always prefer UNION ALL unless you explicitly need deduplication — it can be dramatically faster</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-hard">Hard</span>
+        <span class="qa-q">Calculate sum of odd-numbered vs even-numbered measurements per day (BigQuery pattern). (Real Google question)</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="code-block">SELECT
+  measurement_date,
+  SUM(CASE WHEN row_num % 2 = 1 THEN measurement_value ELSE 0 END) AS odd_sum,
+  SUM(CASE WHEN row_num % 2 = 0 THEN measurement_value ELSE 0 END) AS even_sum
+FROM (
+  SELECT
+    measurement_date,
+    measurement_value,
+    ROW_NUMBER() OVER (
+      PARTITION BY measurement_date
+      ORDER BY measurement_time ASC
+    ) AS row_num
+  FROM measurements
+) subq
+GROUP BY measurement_date
+ORDER BY measurement_date;</div>
+        <div class="tip-block">The key insight is using ROW_NUMBER() partitioned by date to assign sequential row numbers per day, then filtering on odd/even with the modulo operator. Make sure to clarify with the interviewer: does "odd/even" refer to row order within the day (most likely) or the actual measurement ID?</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-group">
+    <div class="cat-label">Python / Coding</div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-med">Med</span>
+        <span class="qa-q">Generate N IID samples from a distribution using only a uniform random number generator. (Real Google question)</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="qa-section-label">Concept: Inverse CDF Method (Probability Integral Transform)</div>
+        <div class="answer-block">
+          If U ~ Uniform(0,1) and F is the CDF of some distribution, then X = F⁻¹(U) has distribution F. This is the inverse CDF method.
+        </div>
+        <div class="code-block">import numpy as np
+
+# Exponential distribution with rate lambda
+def sample_exponential(n, lam=1.0):
+    u = np.random.uniform(0, 1, size=n)
+    return -np.log(1 - u) / lam   # F_inv(u) = -ln(1-u)/lambda
+
+# Normal distribution via Box-Muller transform
+def sample_normal(n, mu=0, sigma=1):
+    u1 = np.random.uniform(0, 1, size=n)
+    u2 = np.random.uniform(0, 1, size=n)
+    z = np.sqrt(-2 * np.log(u1)) * np.cos(2 * np.pi * u2)
+    return mu + sigma * z
+
+# Example: generate 1000 samples and plot
+samples = sample_normal(1000)
+import matplotlib.pyplot as plt
+plt.hist(samples, bins=50, density=True)
+plt.title('N(0,1) samples via Box-Muller')</div>
+        <div class="tip-block">This question tests whether you understand probability distributions at a fundamental level — not just how to call numpy.random.normal(). The Box-Muller transform for normal distributions and inverse CDF for exponential/uniform are the most commonly expected answers.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT -->
+<div id="product" class="section">
+  <div class="section-header">
+    <h2>Product Sense &amp; Metrics</h2>
+    <span class="count">8 questions</span>
+  </div>
+
+  <div class="cat-group">
+    <div class="cat-label">Metric definition &amp; diagnosis</div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-med">Med</span>
+        <span class="qa-q">How would you measure time spent on Google Search per day per user? (Real Google question)</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="qa-section-label">Define the metric carefully first</div>
+        <div class="answer-block">
+          Before measuring, clarify what "time spent" means for Search — it's more complex than for YouTube. Do we mean time from query submission to clicking a result? Time on the SERP? Time until next query? Time across all sessions in a day?
+        </div>
+        <div class="qa-section-label">Measurement approach</div>
+        <ul class="answer-list">
+          <li><strong>Session definition:</strong> A session starts when a user submits a query. It ends when the user navigates away permanently (defined as no return within T seconds, e.g., T=30).</li>
+          <li><strong>Time on SERP:</strong> Timestamp of query submission to timestamp of click or session end. Handle multi-tab (user opens result in new tab — SERP time shouldn't include time on destination page).</li>
+          <li><strong>Per-day aggregation:</strong> Sum all session durations for a user on a given calendar day (UTC or local time?). Average across all active users.</li>
+          <li><strong>Edge cases:</strong> Idle tabs (user stepped away), back-navigation (should add to session?), logged-in vs. logged-out users (anonymization).</li>
+          <li><strong>Validation:</strong> Cross-validate against engagement signals — do users with higher measured time also have higher click rates and more queries? Sanity check distributions (median vs. mean — heavy-tailed metric).</li>
+        </ul>
+        <div class="tip-block">At Google, you'd implement this via client-side event logging → BigQuery → aggregate with window functions. Always propose how you'd validate the metric, not just define it.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-hard">Hard</span>
+        <span class="qa-q">Average searches per day per user went DOWN, but average searches per country went UP. Explain this. (Real Google question)</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="answer-block">
+          <strong>This is a classic instance of Simpson's Paradox.</strong> The aggregate trend can reverse direction when you disaggregate by a confounding variable — in this case, country.
+        </div>
+        <div class="qa-section-label">Explanation</div>
+        <div class="answer-block">
+          Imagine: established markets (US, UK) have high per-user search rates (say 8/day) but slow user growth. Emerging markets (India, Indonesia, Brazil) have lower per-user search rates (say 3/day) but explosive user growth.<br><br>
+          Over time, the user base composition shifts toward lower-search-rate markets. The overall average searches/user falls, even though within each country, searches/user might be growing. Meanwhile, total searches per country grows because the user base in those countries is growing fast.
+        </div>
+        <div class="qa-section-label">Investigation steps</div>
+        <ul class="answer-list">
+          <li>Segment by country and plot per-user search rates over time per country</li>
+          <li>Plot the user base composition change over time (% of users by country)</li>
+          <li>Compute a counterfactual: what would the global average be if country composition hadn't changed?</li>
+          <li>Check if within-country search rates are growing (good sign) or flat/declining (bad sign)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-med">Med</span>
+        <span class="qa-q">Google Docs currently has no metrics tracked. What 5 metrics would you implement? (Real Google question)</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="qa-section-label">Framework: Cover the user journey</div>
+        <ul class="answer-list">
+          <li><strong>1. DAU/MAU ratio (Stickiness):</strong> Proportion of monthly users who use Docs on any given day. High stickiness (&gt;40%) means Docs is becoming habitual. Signals product-market fit. Implementation: count distinct user_id per day and per month from event logs.</li>
+          <li><strong>2. Doc creation rate per user:</strong> How many new documents is the average user creating per week? Declining rate signals loss of use case (users going to Notion, Word, etc.). Segment by user type (business vs. personal).</li>
+          <li><strong>3. Collaboration depth (# unique editors per doc):</strong> Key differentiator of Docs vs. Word is real-time collaboration. % of docs with 2+ editors = health of the collaboration use case. If this is declining, Google's moat is weakening.</li>
+          <li><strong>4. Edit-to-view ratio:</strong> What fraction of doc opens result in edits (vs. just reading)? Low ratio may indicate docs are used as static repositories, not active workspaces — consider if that's good (read-heavy use case) or bad (disengagement).</li>
+          <li><strong>5. Share and export rate:</strong> % of docs shared externally or exported to PDF/Word. Export to Word is a churn signal — user may be switching platforms. External share rate signals enterprise usage health.</li>
+        </ul>
+        <div class="tip-block">Always mention HOW you'd measure each metric — what events you'd instrument in the client, what the data pipeline looks like. Google interviewers want implementation depth, not just a list of names.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-hard">Hard</span>
+        <span class="qa-q">Android sales dropped 5% month-over-month. How would you investigate? (Real Google question)</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="qa-section-label">Step 1 — Verify the data</div>
+        <ul class="answer-list">
+          <li>Is the drop real or a tracking/reporting issue? Check data pipeline logs, compare against independent sources (carrier data, web traffic to Google Store).</li>
+          <li>Is the 5% seasonally adjusted? Some months are naturally lower (post-holiday, mid-year slumps).</li>
+        </ul>
+        <div class="qa-section-label">Step 2 — Segment the drop</div>
+        <ul class="answer-list">
+          <li><strong>By region:</strong> Is it global or concentrated in specific markets (e.g., US vs. APAC)? A regional drop points to local causes.</li>
+          <li><strong>By device tier:</strong> Premium (Pixel) vs. mid-range vs. budget. A premium drop suggests Apple competition or pricing issues.</li>
+          <li><strong>By sales channel:</strong> Carrier-subsidized sales vs. direct (Google Store) vs. retail. A carrier drop might indicate a contract expiration.</li>
+          <li><strong>By new vs. upgrade:</strong> Are new buyers declining (acquisition problem) or existing users not upgrading (retention/loyalty problem)?</li>
+        </ul>
+        <div class="qa-section-label">Step 3 — External factors</div>
+        <ul class="answer-list">
+          <li>Competitor launches (new iPhone model? Samsung release?)</li>
+          <li>Macroeconomic conditions (consumer spending down?)</li>
+          <li>Supply chain issues (component shortages → less inventory)</li>
+          <li>Negative press or product issues (battery recall, security vulnerability)</li>
+        </ul>
+        <div class="qa-section-label">Step 4 — Internal factors</div>
+        <ul class="answer-list">
+          <li>Recent price increases or removal of budget options</li>
+          <li>Marketing spend changes (reduced ad budget, campaign ended)</li>
+          <li>Software issues with recent Android updates driving negative reviews</li>
+        </ul>
+        <div class="tip-block">Always start with data validation before jumping to hypotheses. State your hypotheses, rank by prior probability, then propose the cheapest tests to confirm/reject each one.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-hard">Hard</span>
+        <span class="qa-q">How would you remove bias and compare two ad campaigns that weren't randomly assigned? (Real Google question)</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="qa-section-label">Identify the sources of bias first</div>
+        <ul class="answer-list">
+          <li><strong>Selection bias:</strong> Were different audiences targeted for each campaign? (e.g., Campaign A targeted high-income users, Campaign B targeted all users)</li>
+          <li><strong>Temporal confounds:</strong> Were campaigns run at different times? (e.g., one during a holiday period)</li>
+          <li><strong>Budget differences:</strong> Different spend levels make direct comparison unfair</li>
+          <li><strong>Geographic differences:</strong> Different market conditions</li>
+        </ul>
+        <div class="qa-section-label">Methods to adjust for bias</div>
+        <ul class="answer-list">
+          <li><strong>Propensity Score Matching (PSM):</strong> Model the probability of being in Campaign A vs. B given observable covariates (demographics, past behavior). Match users with similar propensity scores and compare outcomes within matched pairs.</li>
+          <li><strong>Inverse Probability Weighting (IPW):</strong> Reweight observations by the inverse of their propensity scores to create a pseudo-randomized comparison.</li>
+          <li><strong>Difference-in-Differences (DiD):</strong> If you have pre/post data for both campaigns, DiD controls for time-invariant confounders by comparing the change in outcomes.</li>
+          <li><strong>Regression with controls:</strong> Include all known confounders as covariates in a regression model. Interpret the campaign coefficient as the conditional effect.</li>
+        </ul>
+        <div class="warn-block">⚠ All observational methods assume no unobserved confounders. Always present your causal estimates with appropriate caveats, and recommend a proper randomized experiment for future campaigns.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BEHAVIORAL -->
+<div id="behavioral" class="section">
+  <div class="section-header">
+    <h2>Behavioral &amp; Googleyness</h2>
+    <span class="count">8 questions</span>
+  </div>
+
+  <div class="cat-group">
+    <div class="cat-label">Leadership &amp; impact stories</div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-med">Med</span>
+        <span class="qa-q">Tell me about a time your analysis directly influenced a product or business decision.</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="qa-section-label">STAR Framework</div>
+        <ul class="answer-list">
+          <li><strong>Situation:</strong> Set context — what product/team/time period?</li>
+          <li><strong>Task:</strong> What were you asked to analyze, and what decision depended on it?</li>
+          <li><strong>Action:</strong> What did you actually do — data sources, methods, tools, challenges?</li>
+          <li><strong>Result:</strong> Quantify the impact — what decision was made and what was the outcome?</li>
+        </ul>
+        <div class="qa-section-label">Example Answer Structure</div>
+        <div class="answer-block">
+          "At [company], we were considering doubling our TV spend ahead of a product launch. I built an MMM using 3 years of historical data to estimate TV's incremental contribution. The model suggested TV had a very long adstock effect but was operating near saturation — additional spend would yield less than 30% of what we were expecting. I presented this with confidence intervals and a scenario analysis. The team reallocated 40% of the TV budget to paid social, which the model showed was still in the high-ROI region of its response curve. Post-launch, actual sales tracked within 8% of my forecast, validating the reallocation decision."
+        </div>
+        <div class="tip-block">Key: show that you didn't just hand off a report. You socialized findings, got stakeholder buy-in, and tracked actual vs. predicted impact.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-med">Med</span>
+        <span class="qa-q">Tell me about a time you automated a process and the impact it had.</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="answer-block">
+          Google DS teams value engineers who build leverage through automation — not analysts who manually produce reports every week.
+        </div>
+        <div class="qa-section-label">What they're assessing</div>
+        <ul class="answer-list">
+          <li>Technical ability to build production-quality pipelines (not just one-off scripts)</li>
+          <li>Systems thinking — can you identify the right process to automate?</li>
+          <li>Ownership — did you initiate this, or just execute someone else's idea?</li>
+          <li>Impact — did it actually save meaningful time or reduce error rate?</li>
+        </ul>
+        <div class="qa-section-label">Example structure</div>
+        <div class="answer-block">
+          "Our marketing team spent 10+ hours weekly manually pulling data from 5 sources, formatting it, and emailing a performance report. I identified that 80% of the work was mechanical. I built a Python pipeline on Airflow that hit each API, loaded data to BigQuery, and triggered a Looker dashboard refresh. Added data validation with alerting when metrics were out of expected ranges. Result: report delivered automatically every Monday morning with zero manual intervention. Error rate dropped from ~15% (human copy-paste errors) to near zero. The marketing team now spends that time on actual analysis."
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-hard">Hard</span>
+        <span class="qa-q">Tell me about a time you had to make a critical decision with incomplete data.</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="qa-section-label">What Google is looking for</div>
+        <ul class="answer-list">
+          <li>Can you distinguish between "missing data that can be estimated" vs. "fundamental uncertainty"?</li>
+          <li>Do you know when to stop gathering data and act?</li>
+          <li>Can you quantify and communicate uncertainty honestly to stakeholders?</li>
+          <li>Do you build a monitoring plan to validate the decision after the fact?</li>
+        </ul>
+        <div class="qa-section-label">Answer framework</div>
+        <div class="answer-block">
+          1. Clearly state what was known and what was unknown<br>
+          2. Explain how you used analogous data, expert judgment, or proxy metrics to fill gaps<br>
+          3. Quantify uncertainty: "I estimated X to be Y with a ±Z range based on the following assumptions"<br>
+          4. Describe how you presented the recommendation with appropriate caveats (confidence intervals, sensitivity analysis)<br>
+          5. Describe what monitoring you put in place to validate the decision
+        </div>
+        <div class="warn-block">⚠ Avoid two failure modes: (1) paralysis — waiting indefinitely for perfect data; (2) overconfidence — making a point estimate decision without acknowledging uncertainty. Google expects rigor AND decisiveness.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-med">Med</span>
+        <span class="qa-q">How do you explain complex statistical findings to a non-technical stakeholder?</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <ul class="answer-list">
+          <li><strong>Lead with the answer, not the method:</strong> "Our YouTube spend is underperforming — we're getting $0.60 back for every $1 spent" before explaining the model.</li>
+          <li><strong>Use analogies:</strong> Translate statistical concepts into business language. "The confidence interval is like a weather forecast — we're 90% confident the lift is between 8–15%."</li>
+          <li><strong>One chart, one story:</strong> Resist the urge to show all your work. Find the one visualization that answers the question.</li>
+          <li><strong>Acknowledge uncertainty honestly but constructively:</strong> "We don't have perfect data, but based on what we have, the direction is clear: shift budget from X to Y."</li>
+          <li><strong>Offer a technical appendix:</strong> Put methodology details in a separate section for stakeholders who want depth.</li>
+        </ul>
+        <div class="tip-block">Google writing culture is heavy — experiment design docs and findings summaries go through peer review before reaching PMs. Practice writing crisp, action-oriented one-pagers.</div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="qa-header" onclick="toggleQA(this.parentElement)">
+        <span class="diff diff-med">Med</span>
+        <span class="qa-q">Describe a time you pushed back on a stakeholder request with data.</span>
+        <span class="qa-arrow">▶</span>
+      </div>
+      <div class="qa-body">
+        <div class="answer-block">
+          This question assesses intellectual courage — one of Google's core values. They want to see that you don't just give stakeholders what they want to hear.
+        </div>
+        <div class="qa-section-label">What to demonstrate</div>
+        <ul class="answer-list">
+          <li>You identified that the stakeholder's framing or request was based on a flawed assumption</li>
+          <li>You used data (not opinion) to make your case</li>
+          <li>You were respectful and constructive — you proposed an alternative, not just a "no"</li>
+          <li>The outcome was better because you pushed back</li>
+        </ul>
+        <div class="qa-section-label">Example structure</div>
+        <div class="answer-block">
+          "Our marketing director wanted to double TV spend before Q4 because 'it always performs well in Q4.' I pulled the historical data and found that while absolute conversions were high in Q4, the incremental lift from TV (vs. baseline organic demand) was actually lower in Q4 — the seasonal demand would have happened regardless. I presented this as a response curve analysis and proposed reallocating the incremental TV budget to paid search, which showed better ROI in Q4 specifically. The director was initially skeptical but agreed to a test. That quarter we hit 112% of our conversion target at 6% lower media spend."
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<footer>
+  Compiled from Google Careers, Glassdoor interview reports, IGotAnOffer, and Prepfully — 2025–26 · Google Marketing Analytics &amp; MMM Interview Prep
+</footer>
+
+<script>
+function switchSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleQA(card) {
+  card.classList.toggle('open');
+}
+</script>
+</body>
+</html>
